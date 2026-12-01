@@ -1,41 +1,73 @@
-# LAST STAND — Zombie Survival
+LAST STAND — Zombie Survival
 
-A responsive top-down zombie survival browser game built with HTML, CSS and vanilla JavaScript. No build tools, packages, backend or API keys are required.
+Survive the undead. Fight for your life. Make every bullet count.
 
-## Play locally
-1. Download or clone this repository.
-2. Open `index.html` in a modern browser.
-3. Click **Deploy**.
+LAST STAND is an action-packed, top-down zombie survival game where your mission is simple: survive as long as possible against endless waves of zombies.
 
-## Controls
-- **Desktop:** WASD / Arrow keys to move, mouse to aim and fire, Space or R to reload, Escape to pause.
-- **Mobile:** left virtual joystick to move, FIRE to shoot, ↻ to reload.
-- Click the music button to toggle sound.
+As the undead become stronger and more dangerous, you must aim carefully, manage your ammunition, collect supplies, and fight to stay alive.
 
-## Gameplay
-- Survive endless waves of infected.
-- Normal infected take two hits; armored infected take three.
-- Earn points for every infected eliminated.
-- Pick up green first-aid supplies and gold ammo supplies.
-- Health, ammo and your best score are displayed in the HUD. Best score is saved in browser local storage.
+🎮 Game Overview
 
-## Deploy to GitHub Pages
-1. Create a public repository named `last-stand-zombie-survival`.
-2. Upload `index.html`, `style.css`, `game.js`, `favicon.svg` and `README.md` to the repository root.
-3. Open repository **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Choose branch **main** and folder **/(root)**, then click **Save**.
-6. Wait for GitHub Pages to publish. Your URL will look like:
-   `https://YOUR-USERNAME.github.io/last-stand-zombie-survival/`
+- Game: LAST STAND
+- Genre: Zombie Survival / Action / Shooter
+- Platform: Web Browser
+- Device Support: Desktop, Laptop, Tablet and Mobile
+- Game Mode: Single Player
+- Objective: Survive as many zombie waves as possible and achieve the highest score.
 
-If your repository is named `YOUR-USERNAME.github.io`, the URL will instead be:
-`https://YOUR-USERNAME.github.io/`
+🔥 Game Features
 
-## Project files
-- `index.html` — game structure and accessible UI.
-- `style.css` — responsive layout and visual design.
-- `game.js` — game loop, player movement, enemies, combat, waves, pickups and sound.
-- `favicon.svg` — browser tab icon.
+- Endless zombie survival waves
+- Different zombie types, including armored zombies
+- Shooting and aiming mechanics
+- Ammunition and reload system
+- Health and survival system
+- Collectible supplies and pickups
+- Score and high-score tracking
+- Increasing difficulty
+- Sound effects
+- Pause and restart options
+- Mobile-friendly controls
+- Automatic aiming support on mobile devices
+- Responsive game interface
 
-## Notes
-This is a client-side game. GitHub Pages can host it directly because all gameplay runs in the browser. Google Fonts are optional; the game falls back to system fonts if they cannot load. load.
+🕹️ How to Play
+
+1. Start the game.
+2. Move around and avoid incoming zombies.
+3. Aim and shoot to eliminate enemies.
+4. Reload when your ammunition runs low.
+5. Collect available supplies.
+6. Survive each wave and try to beat your highest score.
+
+🎯 Controls
+
+Desktop
+
+- W / A / S / D: Move
+- Mouse: Aim
+- Left Mouse Button: Shoot
+- R: Reload
+- P: Pause
+
+Mobile
+
+- Use the on-screen joystick to move.
+- Use the fire button to attack.
+- Mobile auto-aim helps target nearby zombies.
+
+🧟 Survival Challenge
+
+Every wave brings a greater challenge. Zombies will keep coming, and survival becomes harder as the game progresses.
+
+How long can you survive?
+
+🌐 Play LAST STAND
+
+Play directly in your web browser. No installation required.
+
+LAST STAND — Your survival starts now.
+
+---
+
+Stay alert. Keep moving. Don't let them catch you.
