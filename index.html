@@ -5,17 +5,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101315">
+
   <meta name="description" content="LAST STAND 3D - A cinematic 3D zombie survival horror game. Explore, survive and fight the undead.">
+
   <title>LAST STAND 3D | Zombie Survival</title>
-  <link rel="stylesheet" href="style.css">
+
+  <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
+
+  <!-- LOADING SCREEN -->
   <div id="loading">
     <h1>LAST STAND</h1>
     <p>INITIALIZING SURVIVAL ENVIRONMENT...</p>
+    <p id="loading-error" style="display:none;color:#ff6b60;">
+      GAME FAILED TO LOAD. PLEASE REFRESH.
+    </p>
   </div>
 
+  <!-- GAME INTERFACE -->
   <div id="game-ui">
+
     <header>
       <div class="brand">LAST STAND <span>3D</span></div>
       <div class="status">SURVIVOR ONLINE</div>
@@ -24,17 +35,50 @@
     <div id="crosshair">+</div>
 
     <div class="bottom-panel">
+
       <div class="health">
         <span>HEALTH</span>
-        <div class="health-track"><div id="health-fill"></div></div>
+
+        <div class="health-track">
+          <div id="health-fill"></div>
+        </div>
       </div>
+
       <div class="instructions">
         WASD / ARROW KEYS: MOVE
-        <br>DRAG SCREEN: ROTATE CAMERA
+        <br>
+        DRAG SCREEN: ROTATE CAMERA
       </div>
+
     </div>
+
   </div>
 
-  <script type="module" src="game.js"></script>
+  <!-- THREE.JS GAME ENGINE -->
+  <script type="module" src="./game.js"></script>
+
+  <!-- ERROR FALLBACK -->
+  <script>
+    window.addEventListener("error", function(event) {
+      console.error("Game loading error:", event.message);
+
+      const errorMessage = document.getElementById("loading-error");
+
+      if (errorMessage) {
+        errorMessage.style.display = "block";
+      }
+    });
+
+    window.addEventListener("unhandledrejection", function(event) {
+      console.error("Game loading error:", event.reason);
+
+      const errorMessage = document.getElementById("loading-error");
+
+      if (errorMessage) {
+        errorMessage.style.display = "block";
+      }
+    });
+  </script>
+
 </body>
 </html>
