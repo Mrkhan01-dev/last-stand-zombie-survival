@@ -189,7 +189,59 @@ function createBuilding(x, z, width, height, depth) {
     roughness: 0.7,
     metalness: 0.2
   });
+function createRubble(x, z, amount = 12) {
+  const rubbleGroup = new THREE.Group();
 
+  const rubbleMaterials = [
+    new THREE.MeshStandardMaterial({
+      color: 0x77736c,
+      roughness: 1
+    }),
+    new THREE.MeshStandardMaterial({
+      color: 0x55534f,
+      roughness: 1
+    }),
+    new THREE.MeshStandardMaterial({
+      color: 0x99938a,
+      roughness: 1
+    })
+  ];
+
+  for (let i = 0; i < amount; i++) {
+    const size = 0.25 + Math.random() * 0.65;
+
+    const piece = new THREE.Mesh(
+      new THREE.BoxGeometry(
+        size,
+        size * (0.4 + Math.random() * 0.5),
+        size
+      ),
+      rubbleMaterials[
+        Math.floor(Math.random() * rubbleMaterials.length)
+      ]
+    );
+
+    piece.position.set(
+      (Math.random() - 0.5) * 5,
+      size * 0.25,
+      (Math.random() - 0.5) * 5
+    );
+
+    piece.rotation.set(
+      Math.random() * 0.5,
+      Math.random() * Math.PI,
+      Math.random() * 0.5
+    );
+
+    piece.castShadow = true;
+    piece.receiveShadow = true;
+
+    rubbleGroup.add(piece);
+  }
+
+  rubbleGroup.position.set(x, 0, z);
+  scene.add(rubbleGroup);
+}
   const columns = Math.max(2, Math.floor(width / 3));
 
   for (let floor = 0; floor < Math.floor(height / 3); floor++) {
@@ -254,7 +306,12 @@ for (let z = -45; z <= 45; z += 30) {
   createStreetLight(-6.7, z);
   createStreetLight(6.7, z + 12);
 }
-
+createRubble(-5, -12, 15);
+createRubble(5, -25, 18);
+createRubble(-4, -42, 12);
+createRubble(5, -58, 16);
+createRubble(-5, -75, 14);
+createRubble(4, -95, 18);
 // ========================================
 // STREET DEBRIS
 // ========================================
