@@ -147,20 +147,36 @@ for (let z = -105; z < 110; z += 12) {
 // ABANDONED CITY BUILDINGS
 // ========================================
 
+// ========================================
+// REALISTIC CONCRETE TEXTURE
+// ========================================
+
+const concreteTexture = new THREE.TextureLoader().load(
+  "./assets/textures/concrete_wall_008_diff_1k.jpg",
+  () => console.log("Concrete texture loaded"),
+  undefined,
+  (error) => console.error("Concrete texture failed", error)
+);
+
+concreteTexture.colorSpace = THREE.SRGBColorSpace;
+concreteTexture.wrapS = THREE.RepeatWrapping;
+concreteTexture.wrapT = THREE.RepeatWrapping;
+concreteTexture.repeat.set(2, 3);
+
+const concreteMaterial = new THREE.MeshStandardMaterial({
+  map: concreteTexture,
+  color: 0xffffff,
+  roughness: 0.96,
+  metalness: 0
+});
+
 function createBuilding(x, z, width, height, depth) {
   const group = new THREE.Group();
 
   const body = new THREE.Mesh(
-    new THREE.BoxGeometry(width, height, depth),
-    new THREE.MeshStandardMaterial({
-      color: new THREE.Color().setHSL(
-        0.09,
-        0.035,
-        0.22 + Math.random() * 0.13
-      ),
-      roughness: 1
-    })
-  );
+  new THREE.BoxGeometry(width, height, depth),
+  concreteMaterial
+);
 
   body.position.y = height / 2;
   body.castShadow = true;
