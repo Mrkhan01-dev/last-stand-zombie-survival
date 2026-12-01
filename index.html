@@ -1,96 +1,40 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <meta name="theme-color" content="#101820">
-  <meta name="description" content="Survive endless zombie waves in this free browser survival game. Move, aim, shoot, collect supplies and beat your high score.">
-  <meta name="keywords" content="zombie survival game, browser game, free survival game, zombie shooter">
-  <meta property="og:title" content="LAST STAND — Zombie Survival">
-  <meta property="og:description" content="How long can you survive? Play the free zombie survival game.">
-  <title>LAST STAND — Zombie Survival</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101315">
+  <meta name="description" content="LAST STAND 3D - A cinematic 3D zombie survival horror game. Explore, survive and fight the undead.">
+  <title>LAST STAND 3D | Zombie Survival</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="game-shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="Last Stand home"><span class="brand-mark">✦</span><span>LAST<span class="accent">STAND</span></span></a>
-      <div class="top-actions">
-        <span class="status"><i></i> OUTBREAK ZONE</span>
-        <button id="soundBtn" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">♫</button>
-      </div>
+  <div id="loading">
+    <h1>LAST STAND</h1>
+    <p>INITIALIZING SURVIVAL ENVIRONMENT...</p>
+  </div>
+
+  <div id="game-ui">
+    <header>
+      <div class="brand">LAST STAND <span>3D</span></div>
+      <div class="status">SURVIVOR ONLINE</div>
     </header>
 
-    <section class="game-frame" aria-label="Zombie survival game">
-      <canvas id="game" width="960" height="600" aria-label="Game area"></canvas>
+    <div id="crosshair">+</div>
 
-      <div id="hud" class="hud hidden">
-        <div class="hud-left">
-          <div class="hud-chip"><small>WAVE</small><strong id="waveValue">1</strong></div>
-          <div class="hud-chip"><small>SCORE</small><strong id="scoreValue">000000</strong></div>
-        </div>
-        <div class="hud-right">
-          <div class="health-wrap"><span>HEALTH</span><div class="health-track"><div id="healthBar"></div></div><b id="healthValue">100</b></div>
-          <div class="ammo"><span id="ammoValue">12</span><small>/ <span id="reserveValue">60</span></small></div>
-          <button id="pauseBtn" class="pause-btn" aria-label="Pause game">Ⅱ</button>
-        </div>
+    <div class="bottom-panel">
+      <div class="health">
+        <span>HEALTH</span>
+        <div class="health-track"><div id="health-fill"></div></div>
       </div>
+      <div class="instructions">
+        WASD / ARROW KEYS: MOVE
+        <br>DRAG SCREEN: ROTATE CAMERA
+      </div>
+    </div>
+  </div>
 
-      <div id="overlay" class="overlay">
-        <div class="panel">
-          <div class="eyebrow"><span class="pulse"></span> EMERGENCY BROADCAST · 06:42 AM</div>
-          <div class="logo-title">LAST<span>STAND</span></div>
-          <p class="tagline">THE CITY FELL. YOU DIDN'T.</p>
-          <p class="intro">The infected are closing in. Hold your ground, conserve ammo, and survive as long as you can.</p>
-          <div class="menu-stats">
-            <div><strong id="bestMenu">0</strong><small>PERSONAL BEST</small></div>
-            <div><strong>∞</strong><small>ENDLESS WAVES</small></div>
-            <div><strong>1</strong><small>LAST SURVIVOR</small></div>
-          </div>
-          <button id="startBtn" class="primary-btn">DEPLOY <span>→</span></button>
-          <div class="controls-note">WASD / ARROWS TO MOVE <b>·</b> MOUSE TO AIM & FIRE <b>·</b> SPACE TO RELOAD</div>
-          <div class="mobile-note">On mobile: use the left joystick to move and the FIRE button to shoot.</div>
-        </div>
-      </div>
-
-      <div id="pauseOverlay" class="overlay hidden">
-        <div class="panel compact">
-          <div class="eyebrow">FIELD OPERATIONS</div>
-          <h1>MISSION PAUSED</h1>
-          <p>Take a breath. They're still out there.</p>
-          <button id="resumeBtn" class="primary-btn">RESUME <span>→</span></button>
-          <button id="restartBtn" class="secondary-btn">RESTART RUN</button>
-        </div>
-      </div>
-
-      <div id="gameOverOverlay" class="overlay hidden">
-        <div class="panel compact">
-          <div class="eyebrow danger">SIGNAL LOST · SURVIVOR DOWN</div>
-          <h1>YOU WERE OVERRUN</h1>
-          <p>Your fight is over. The outbreak isn't.</p>
-          <div class="result-grid">
-            <div><strong id="finalScore">0</strong><small>FINAL SCORE</small></div>
-            <div><strong id="finalWave">1</strong><small>WAVE REACHED</small></div>
-            <div><strong id="finalKills">0</strong><small>INFECTED DOWN</small></div>
-          </div>
-          <button id="againBtn" class="primary-btn">FIGHT AGAIN <span>→</span></button>
-        </div>
-      </div>
-
-      <div id="mobileControls" class="mobile-controls hidden">
-        <div id="joystick" class="joystick"><div id="stick" class="stick"></div></div>
-        <button id="fireBtn" class="fire-btn">FIRE</button>
-        <button id="reloadBtn" class="reload-btn">↻</button>
-      </div>
-      <div id="toast" class="toast"></div>
-    </section>
-    <footer class="footer">
-      <span>LAST STAND <b>© 2026</b></span>
-      <span>STAY ALIVE. KEEP MOVING.</span>
-      <span>BUILD 1.0.0</span>
-    </footer>
-  </main>
-  <script src="game.js"></script>
+  <script type="module" src="game.js"></script>
 </body>
 </html>
