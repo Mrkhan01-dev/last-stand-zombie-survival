@@ -97,7 +97,7 @@ const materials = {
 };
 
 // ========================================
-// GROUND AND ROAD
+// GROUND AND MAIN ROAD
 // ========================================
 
 const asphaltTexture = new THREE.TextureLoader().load(
@@ -129,18 +129,19 @@ road.position.y = 0.015;
 road.receiveShadow = true;
 scene.add(road);
 
-// Road markings
+// Main road markings
 for (let z = -105; z < 110; z += 12) {
   const line = new THREE.Mesh(
     new THREE.BoxGeometry(0.15, 0.025, 5),
     new THREE.MeshBasicMaterial({ color: 0xb6aa87 })
   );
+
   line.position.set(0, 0.04, z);
   scene.add(line);
 }
 
 // ========================================
-// REALISTIC CONCRETE TEXTURE
+// CONCRETE TEXTURE
 // ========================================
 
 const concreteTexture = new THREE.TextureLoader().load(
@@ -163,7 +164,7 @@ const concreteMaterial = new THREE.MeshStandardMaterial({
 });
 
 // ========================================
-// ABANDONED CITY BUILDINGS
+// BUILDING SYSTEM
 // ========================================
 
 function createBuilding(x, z, width, height, depth) {
@@ -179,7 +180,6 @@ function createBuilding(x, z, width, height, depth) {
   body.receiveShadow = true;
   group.add(body);
 
-  // Dark windows
   const windowMaterial = new THREE.MeshStandardMaterial({
     color: 0x11191b,
     roughness: 0.7,
@@ -210,7 +210,7 @@ function createBuilding(x, z, width, height, depth) {
 }
 
 // ========================================
-// ABANDONED CITY RUBBLE
+// RUBBLE SYSTEM
 // ========================================
 
 function createRubble(x, z, amount = 12) {
@@ -268,7 +268,7 @@ function createRubble(x, z, amount = 12) {
 }
 
 // ========================================
-// CREATE CITY BUILDINGS
+// ORIGINAL CITY BUILDINGS
 // ========================================
 
 createBuilding(-12, -12, 10, 19, 10);
@@ -289,6 +289,7 @@ function createStreetLight(x, z) {
     new THREE.CylinderGeometry(0.12, 0.2, 7, 8),
     materials.metal
   );
+
   pole.position.set(x, 3.5, z);
   pole.castShadow = true;
   scene.add(pole);
@@ -297,6 +298,7 @@ function createStreetLight(x, z) {
     new THREE.BoxGeometry(2, 0.12, 0.12),
     materials.metal
   );
+
   arm.position.set(x + 0.8, 6.8, z);
   scene.add(arm);
 
@@ -304,6 +306,7 @@ function createStreetLight(x, z) {
     new THREE.SphereGeometry(0.25, 10, 8),
     new THREE.MeshBasicMaterial({ color: 0xd6b982 })
   );
+
   bulb.position.set(x + 1.6, 6.6, z);
   scene.add(bulb);
 }
@@ -314,7 +317,7 @@ for (let z = -45; z <= 45; z += 30) {
 }
 
 // ========================================
-// CREATE RUBBLE IN THE CITY
+// ORIGINAL CITY RUBBLE
 // ========================================
 
 createRubble(-5, -12, 15);
@@ -323,6 +326,53 @@ createRubble(-4, -42, 12);
 createRubble(5, -58, 16);
 createRubble(-5, -75, 14);
 createRubble(4, -95, 18);
+
+// ========================================
+// DENSE ABANDONED CITY EXPANSION
+// ========================================
+
+function createCityStreet(x, z, width, length) {
+  const street = new THREE.Mesh(
+    new THREE.BoxGeometry(width, 0.08, length),
+    asphaltMaterial
+  );
+
+  street.position.set(x, 0.025, z);
+  street.receiveShadow = true;
+  scene.add(street);
+}
+
+function createCityExpansion() {
+
+  // Cross streets
+  createCityStreet(0, -72, 48, 7);
+  createCityStreet(0, -98, 48, 7);
+
+  // Narrow side alleys
+  createCityStreet(-14, -85, 3.5, 19);
+  createCityStreet(14, -85, 3.5, 19);
+
+  // Additional connecting street sections
+  createCityStreet(-23, -72, 3.5, 7);
+  createCityStreet(23, -98, 3.5, 7);
+
+  // Additional buildings
+  createBuilding(-26, -55, 11, 19, 13);
+  createBuilding(26, -55, 11, 16, 13);
+
+  createBuilding(-26, -85, 12, 23, 14);
+  createBuilding(26, -85, 12, 20, 14);
+
+  // Additional rubble
+  createRubble(-14, -72, 12);
+  createRubble(14, -98, 14);
+  createRubble(-25, -85, 10);
+  createRubble(25, -72, 10);
+
+  console.log("Dense abandoned city expansion loaded");
+}
+
+createCityExpansion();
 
 // ========================================
 // STREET DEBRIS
@@ -363,6 +413,7 @@ function createCharacter(isZombie = false) {
     new THREE.BoxGeometry(0.85, 1.15, 0.48),
     shirt
   );
+
   body.position.y = 1.55;
   body.castShadow = true;
   group.add(body);
@@ -371,6 +422,7 @@ function createCharacter(isZombie = false) {
     new THREE.SphereGeometry(0.3, 12, 12),
     skin
   );
+
   head.position.y = 2.35;
   head.castShadow = true;
   group.add(head);
@@ -381,6 +433,7 @@ function createCharacter(isZombie = false) {
       new THREE.BoxGeometry(0.24, 0.95, 0.25),
       shirt
     );
+
     arm.position.set(side * 0.57, 1.45, 0);
     arm.rotation.z = side * -0.12;
     arm.castShadow = true;
@@ -390,6 +443,7 @@ function createCharacter(isZombie = false) {
       new THREE.SphereGeometry(0.13, 8, 8),
       skin
     );
+
     hand.position.set(side * 0.59, 0.94, 0);
     group.add(hand);
   }
@@ -400,6 +454,7 @@ function createCharacter(isZombie = false) {
       new THREE.BoxGeometry(0.32, 0.9, 0.34),
       materials.dark
     );
+
     leg.position.set(side * 0.22, 0.55, 0);
     leg.castShadow = true;
     group.add(leg);
@@ -411,6 +466,7 @@ function createCharacter(isZombie = false) {
       new THREE.BoxGeometry(0.14, 0.17, 0.85),
       materials.dark
     );
+
     gun.position.set(0.45, 1.55, -0.55);
     group.add(gun);
   }
@@ -456,7 +512,7 @@ spawnZombie(8, -65);
 spawnZombie(0, -85);
 
 // ========================================
-// CONTROLS
+// KEYBOARD CONTROLS
 // ========================================
 
 const keys = {};
@@ -476,6 +532,10 @@ window.addEventListener("keyup", (event) => {
   keys[event.key.toLowerCase()] = false;
 });
 
+// ========================================
+// CAMERA ROTATION
+// ========================================
+
 let cameraYaw = 0;
 let cameraPitch = 0.22;
 let dragging = false;
@@ -483,8 +543,10 @@ let lastX = 0;
 let lastY = 0;
 
 renderer.domElement.addEventListener("pointerdown", (event) => {
-  if (event.clientX < window.innerWidth * 0.38 &&
-      event.clientY > window.innerHeight * 0.55) return;
+  if (
+    event.clientX < window.innerWidth * 0.38 &&
+    event.clientY > window.innerHeight * 0.55
+  ) return;
 
   dragging = true;
   lastX = event.clientX;
@@ -517,16 +579,25 @@ const joystick = document.createElement("div");
 const knob = document.createElement("div");
 
 joystick.style.cssText = `
-  position:fixed; bottom:35px; left:22px;
-  width:115px; height:115px; border-radius:50%;
+  position:fixed;
+  bottom:35px;
+  left:22px;
+  width:115px;
+  height:115px;
+  border-radius:50%;
   background:rgba(220,220,220,0.12);
   border:2px solid rgba(255,255,255,0.3);
-  z-index:5; touch-action:none;
-  display:flex; align-items:center; justify-content:center;
+  z-index:5;
+  touch-action:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 `;
 
 knob.style.cssText = `
-  width:48px; height:48px; border-radius:50%;
+  width:48px;
+  height:48px;
+  border-radius:50%;
   background:rgba(210,210,210,0.5);
   border:2px solid rgba(255,255,255,0.7);
 `;
@@ -608,7 +679,7 @@ function updateCamera() {
 updateCamera();
 
 // ========================================
-// GAME UPDATE
+// PLAYER UPDATE
 // ========================================
 
 const clock = new THREE.Clock();
@@ -663,6 +734,10 @@ function updatePlayer(delta) {
   }
 }
 
+// ========================================
+// ZOMBIE UPDATE
+// ========================================
+
 function updateZombies(delta) {
   for (const enemy of zombies) {
     const mesh = enemy.mesh;
@@ -707,11 +782,16 @@ function showGameOver() {
   const screen = document.createElement("div");
 
   screen.style.cssText = `
-    position:fixed; inset:0; z-index:20;
-    display:flex; flex-direction:column;
-    align-items:center; justify-content:center;
+    position:fixed;
+    inset:0;
+    z-index:20;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
     background:rgba(0,0,0,0.88);
-    color:white; font-family:Arial;
+    color:white;
+    font-family:Arial;
     text-align:center;
   `;
 
@@ -723,9 +803,13 @@ function showGameOver() {
       THE CITY HAS FALLEN.
     </p>
     <button id="restart" style="
-      padding:15px 28px;background:#8c2924;
-      color:white;border:0;font-size:15px;
-      letter-spacing:2px;cursor:pointer
+      padding:15px 28px;
+      background:#8c2924;
+      color:white;
+      border:0;
+      font-size:15px;
+      letter-spacing:2px;
+      cursor:pointer
     ">RESTART</button>
   `;
 
