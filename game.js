@@ -100,9 +100,6 @@ const materials = {
 // GROUND AND ROAD
 // ========================================
 
-
-// REALISTIC ASPHALT ROAD TEXTURE
-
 const asphaltTexture = new THREE.TextureLoader().load(
   "./assets/textures/asphalt_02_diff_1k.jpg",
   () => console.log("Asphalt texture loaded"),
@@ -132,7 +129,6 @@ road.position.y = 0.015;
 road.receiveShadow = true;
 scene.add(road);
 
-
 // Road markings
 for (let z = -105; z < 110; z += 12) {
   const line = new THREE.Mesh(
@@ -142,10 +138,6 @@ for (let z = -105; z < 110; z += 12) {
   line.position.set(0, 0.04, z);
   scene.add(line);
 }
-
-// ========================================
-// ABANDONED CITY BUILDINGS
-// ========================================
 
 // ========================================
 // REALISTIC CONCRETE TEXTURE
@@ -170,13 +162,17 @@ const concreteMaterial = new THREE.MeshStandardMaterial({
   metalness: 0
 });
 
+// ========================================
+// ABANDONED CITY BUILDINGS
+// ========================================
+
 function createBuilding(x, z, width, height, depth) {
   const group = new THREE.Group();
 
   const body = new THREE.Mesh(
-  new THREE.BoxGeometry(width, height, depth),
-  concreteMaterial
-);
+    new THREE.BoxGeometry(width, height, depth),
+    concreteMaterial
+  );
 
   body.position.y = height / 2;
   body.castShadow = true;
@@ -189,6 +185,34 @@ function createBuilding(x, z, width, height, depth) {
     roughness: 0.7,
     metalness: 0.2
   });
+
+  const columns = Math.max(2, Math.floor(width / 3));
+
+  for (let floor = 0; floor < Math.floor(height / 3); floor++) {
+    for (let col = 0; col < columns; col++) {
+      const win = new THREE.Mesh(
+        new THREE.BoxGeometry(0.9, 1.2, 0.08),
+        windowMaterial
+      );
+
+      win.position.set(
+        -width / 2 + (col + 0.5) * (width / columns),
+        2 + floor * 3,
+        depth / 2 + 0.05
+      );
+
+      group.add(win);
+    }
+  }
+
+  group.position.set(x, 0, z);
+  scene.add(group);
+}
+
+// ========================================
+// ABANDONED CITY RUBBLE
+// ========================================
+
 function createRubble(x, z, amount = 12) {
   const rubbleGroup = new THREE.Group();
 
@@ -242,28 +266,10 @@ function createRubble(x, z, amount = 12) {
   rubbleGroup.position.set(x, 0, z);
   scene.add(rubbleGroup);
 }
-  const columns = Math.max(2, Math.floor(width / 3));
 
-  for (let floor = 0; floor < Math.floor(height / 3); floor++) {
-    for (let col = 0; col < columns; col++) {
-      const win = new THREE.Mesh(
-        new THREE.BoxGeometry(0.9, 1.2, 0.08),
-        windowMaterial
-      );
-
-      win.position.set(
-        -width / 2 + (col + 0.5) * (width / columns),
-        2 + floor * 3,
-        depth / 2 + 0.05
-      );
-
-      group.add(win);
-    }
-  }
-
-  group.position.set(x, 0, z);
-  scene.add(group);
-}
+// ========================================
+// CREATE CITY BUILDINGS
+// ========================================
 
 createBuilding(-12, -12, 10, 19, 10);
 createBuilding(13, -24, 12, 24, 12);
@@ -306,12 +312,18 @@ for (let z = -45; z <= 45; z += 30) {
   createStreetLight(-6.7, z);
   createStreetLight(6.7, z + 12);
 }
+
+// ========================================
+// CREATE RUBBLE IN THE CITY
+// ========================================
+
 createRubble(-5, -12, 15);
 createRubble(5, -25, 18);
 createRubble(-4, -42, 12);
 createRubble(5, -58, 16);
 createRubble(-5, -75, 14);
 createRubble(4, -95, 18);
+
 // ========================================
 // STREET DEBRIS
 // ========================================
