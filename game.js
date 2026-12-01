@@ -100,22 +100,38 @@ const materials = {
 // GROUND AND ROAD
 // ========================================
 
-const ground = new THREE.Mesh(
-  new THREE.PlaneGeometry(250, 250),
-  materials.ground
+
+// REALISTIC ASPHALT ROAD TEXTURE
+
+const asphaltTexture = new THREE.TextureLoader().load(
+  "./assets/textures/asphalt_02_diff_1k.jpg",
+  () => console.log("Asphalt texture loaded"),
+  undefined,
+  (error) => console.error("Asphalt texture failed to load", error)
 );
-ground.rotation.x = -Math.PI / 2;
-ground.receiveShadow = true;
-scene.add(ground);
+
+asphaltTexture.colorSpace = THREE.SRGBColorSpace;
+asphaltTexture.wrapS = THREE.RepeatWrapping;
+asphaltTexture.wrapT = THREE.RepeatWrapping;
+asphaltTexture.repeat.set(2, 28);
+
+const asphaltMaterial = new THREE.MeshStandardMaterial({
+  map: asphaltTexture,
+  color: 0xffffff,
+  roughness: 0.96,
+  metalness: 0
+});
 
 const road = new THREE.Mesh(
   new THREE.PlaneGeometry(11, 230),
-  materials.road
+  asphaltMaterial
 );
+
 road.rotation.x = -Math.PI / 2;
 road.position.y = 0.015;
 road.receiveShadow = true;
 scene.add(road);
+
 
 // Road markings
 for (let z = -105; z < 110; z += 12) {
